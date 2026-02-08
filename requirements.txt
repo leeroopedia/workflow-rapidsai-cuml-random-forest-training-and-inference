@@ -1,0 +1,14 @@
+# RAPIDS cuML - install via conda or pip with CUDA suffix
+# See: https://rapids.ai/start.html
+# Example: pip install cuml-cu12 --extra-index-url=https://pypi.nvidia.com
+cuml-cu12
+cudf-cu12
+
+# Core dependencies (installed automatically with cuML)
+cupy-cuda12x
+numpy
+scikit-learn
+treelite
+
+# Optional: for YAML config support
+pyyaml

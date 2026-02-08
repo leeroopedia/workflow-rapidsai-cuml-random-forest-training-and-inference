@@ -1,0 +1,40 @@
+# Default configuration for Random Forest Training and Inference
+# Override any parameter via command-line flags or a custom config file.
+
+# --- Data ---
+data:
+  # Built-in dataset for quick testing. Set to null to use custom data.
+  builtin_dataset: "classification"   # "classification" | "regression" | null
+  n_samples: 10000
+  n_features: 20
+  n_classes: 2            # Only for classification
+  test_size: 0.2
+  random_state: 42
+
+# --- Random Forest Training ---
+training:
+  task: "classification"  # "classification" | "regression"
+  n_estimators: 100
+  max_depth: 16
+  max_features: "sqrt"    # "sqrt" | "log2" | float | int | null
+  n_bins: 128
+  split_criterion: "gini" # Classification: "gini" | "entropy"; Regression: "mse" | "poisson"
+  bootstrap: true
+  max_samples: 1.0
+  min_samples_leaf: 1
+  min_samples_split: 2
+  random_state: 42
+
+# --- Model Export ---
+export:
+  format: "pickle"         # "pickle" | "treelite"
+  output_dir: "models"
+  model_name: "random_forest_model"
+
+# --- FIL Inference ---
+inference:
+  precision: "single"      # "single" | "double"
+  layout: "depth_first"    # "depth_first" | "breadth_first" | "layered"
+  optimize: true
+  optimize_batch_size: 1024
+  device: "gpu"            # "gpu" | "cpu"
