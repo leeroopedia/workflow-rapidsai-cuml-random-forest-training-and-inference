@@ -23,9 +23,9 @@ venv/
 .DS_Store
 Thumbs.db
 
-# Models and data
-models/
-data/
+# Models and data (top-level output directories only)
+/models/
+/data/
 *.pkl
 *.pickle
 *.joblib
